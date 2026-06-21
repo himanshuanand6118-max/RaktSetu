@@ -1,0 +1,137 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>RaktSetu - Blood Donor Finder</title> <style> body { margin: 0; font-family: Arial, Helvetica, sans-serif; background-color: #fcf7f7; padding: 15px; } nav { background-color: rgb(236, 26, 26); padding: 20px; /* Fixed broken syntax and extreme padding */ text-align: center; } nav h1 { color: white; margin: 0; } button { background-color: rgb(246, 43, 12); color: white; font-size: 18px; font-family: 'Lucida Sans', Geneva, Verdana, sans-serif; border-radius: 10px; border: 1px solid black; padding: 10px 20px; cursor: pointer; } #hero { background-color: #1a1a1a; color: white; padding: 70px; text-align: center; } #hero button { margin: 0 10px; } #search { /* Fixed ID typo from 'seach' */ padding: 50px; text-align: center; background-color: #ef3a3a; color: white; } #search h2 { font-size: 30px; margin-bottom: 20px; } #blood-groups { margin-bottom: 20px; } #blood-groups button { padding: 10px 20px; /* Removed invalid comma */ margin: 5px; border-radius: 8px; background-color: #f9f9f9; color: black; font-size: 16px; cursor: pointer; border: none; } #search input { padding: 12px 20px; /* Removed invalid comma */ width: 80%; max-width: 500px; border-radius: 8px; font-size: 16px; margin-bottom: 20px; border: none; } #register { padding: 50px; text-align: center; background-color: #ffffff; } #register h2 { font-size: 30px; margin-bottom: 20px; } #register input, #register select { display: block; margin: 10px auto; padding: 12px 20px; width: 80%; max-width: 400px; border: 2px solid #ccc; /* Added missing border style */ border-radius: 8px; font-size: 16px; } #register-btn { background-color: #ef3a3a; color: white; padding: 12px 30px; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 15px; border: none; } #l { background-color: white; font-size: 18px; color: black; } 
+
+        /* New styles to display donor results nicely on the webpage */
+        #donor-results-box {
+            max-width: 600px;
+            margin: 30px auto 0 auto;
+            text-align: left;
+        }
+        .donor-card {
+            background-color: white;
+            color: #333333;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-left: 6px solid #1a1a1a;
+        }
+        .donor-card h3 {
+            margin: 0 0 10px 0;
+            color: rgb(236, 26, 26);
+            font-size: 22px;
+        }
+        .donor-card p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .donor-card strong {
+            color: #1a1a1a;
+        }
+    </style> </head> <body> <nav> <h1>RaktSetu- Blood Finder</h1> </nav> <section id="hero"> <button onclick="document.getElementById('search').scrollIntoView({behavior: 'smooth'})">Find donor</button> <button onclick="document.getElementById('register').scrollIntoView({behavior: 'smooth'})">Register as donor</button> </section> <section id="l" style="text-align: center; padding: 100px;"> <h2><b>Find a Blood Donor in your area</b></h2> <p>Connect with verified donors near your area in minutes or be a donor and save life. Your one generous act may save someone family member. </p> </section> <section id="search"> <h2><b>Search a donor</b></h2> 
+        <div id="blood-groups"> 
+            <button type="button" onclick="selectGroup(this)">A+</button> 
+            <button type="button" onclick="selectGroup(this)">A-</button> 
+            <button type="button" onclick="selectGroup(this)">B+</button> 
+            <button type="button" onclick="selectGroup(this)">B-</button> 
+            <button type="button" onclick="selectGroup(this)">AB+</button> 
+            <button type="button" onclick="selectGroup(this)">AB-</button> 
+            <button type="button" onclick="selectGroup(this)">O+</button> 
+            <button type="button" onclick="selectGroup(this)">O-</button> 
+        </div> 
+        <input type="text" id="search-area" placeholder="Enter your area"/> <br> <button id="search-btn">Search donor</button> 
+
+        <!-- Target area where donor cards will be built and shown on screen -->
+        <div id="donor-results-box"></div>
+    </section> 
+    <section id="register"> <h2>Register as a Donor</h2> <input type="text" id="reg-name" placeholder="Your Full Name:"/> <input type="text" id="reg-phone" placeholder="Phone number"/> <input type="text" id="reg-area" placeholder="Your area"/> <select id="reg-bg"> <option value="">Select blood-groups</option> <option>A+</option> <option>A-</option> <option>B+</option> <option>B-</option> <option>AB+</option> <option>AB-</option> <option>O+</option> <option>O-</option> </select> <input type="number" id="reg-age" placeholder="Your age"/> <button id="register-btn">REGISTER NOW</button> </section> 
+
+    <script>
+        var selectedBloodGroup = "";
+
+        function selectGroup(clickedButton) {
+            var buttons = document.querySelectorAll("#blood-groups button");
+            
+            if (clickedButton.style.backgroundColor === "rgb(26, 26, 26)") {
+                clickedButton.style.backgroundColor = "#f9f9f9";
+                clickedButton.style.color = "black";
+                selectedBloodGroup = "";
+            } else {
+                for (var i = 0; i < buttons.length; i++) {
+                    buttons[i].style.backgroundColor = "#f9f9f9";
+                    buttons[i].style.color = "black";
+                }
+                clickedButton.style.backgroundColor = "#1a1a1a";
+                clickedButton.style.color = "white";
+                selectedBloodGroup = clickedButton.innerText;
+            }
+        }
+
+        document.getElementById("register-btn").addEventListener("click", function() {
+            var name = document.getElementById("reg-name").value.trim();
+            var phone = document.getElementById("reg-phone").value.trim();
+            var area = document.getElementById("reg-area").value.trim();
+            var bloodgroup = document.getElementById("reg-bg").value;
+            var age = document.getElementById("reg-age").value.trim();
+            if (name == "" || phone == "" || area == "" || bloodgroup == "" || age == "") {
+                alert("Please fill all your details.");
+                return;
+            }
+            var donor = { name: name, phone: phone, area: area, bloodgroup: bloodgroup, age: age };
+            var donors = JSON.parse(localStorage.getItem("donors")) || [];
+            donors.push(donor);
+            localStorage.setItem("donors", JSON.stringify(donors));
+            alert("Registration successful!");
+            document.getElementById("reg-name").value = "";
+            document.getElementById("reg-phone").value = "";
+            document.getElementById("reg-area").value = "";
+            document.getElementById("reg-bg").value = "";
+            document.getElementById("reg-age").value = "";
+        });
+
+        // Search logic that builds visual cards directly on the webpage layout
+        document.getElementById("search-btn").addEventListener("click", function(){
+            var searchArea = document.getElementById("search-area").value.toLowerCase().trim();
+            var donors = JSON.parse(localStorage.getItem("donors")) || [];
+            var resultsBox = document.getElementById("donor-results-box");
+            
+            // Clear prior results from the page before calculating new search
+            resultsBox.innerHTML = "";
+
+            var results = [];
+
+            for (var i = 0; i < donors.length; i++) {
+                var matchesArea = searchArea === "" || donors[i].area.toLowerCase().includes(searchArea);
+                var matchesBlood = selectedBloodGroup === "" || donors[i].bloodgroup === selectedBloodGroup;
+                
+                if (matchesArea && matchesBlood) {
+                    results.push(donors[i]);
+                }
+            }
+
+            if (results.length == 0) {
+                resultsBox.innerHTML = "<div class='donor-card' style='text-align: center;'><strong>No matching donors found in this area.</strong></div>";
+            } else {
+                // Loop through all matching donors and add them to the page
+                for (var j = 0; j < results.length; j++) {
+                    var currentDonor = results[j];
+                    
+                    var card = document.createElement("div");
+                    card.className = "donor-card";
+                    card.innerHTML = `
+                        <h3>${currentDonor.name}</h3>
+                        <p><strong>Blood Group:</strong> ${currentDonor.bloodgroup}</p>
+                        <p><strong>Phone Number:</strong> ${currentDonor.phone}</p>
+                        <p><strong>Area:</strong> ${currentDonor.area}</p>
+                        <p><strong>Age:</strong> ${currentDonor.age} years</p>
+                    `;
+                    
+                    resultsBox.appendChild(card);
+                }
+            }
+        });
+    </script> 
+</body> 
+</html>
+
+
+
